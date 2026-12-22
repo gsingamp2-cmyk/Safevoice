@@ -314,4 +314,10 @@ app.post('/api/chat', requireStudent, async (req, res) => {
 });
 
 const PORT = process.env.PORT || 5001;
+
+// Simple health-check endpoint
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
 app.listen(PORT, () => console.log(`🚀 Server running on http://localhost:${PORT}`));
